@@ -25,6 +25,8 @@ alaska.1 = {
 			}
 		}
 	}
+	
+	cooldown = { days = 180 }
 
 	duration = 3
 
@@ -54,21 +56,44 @@ alaska.1 = {
 			trigger_event = { id = alaska.2 days = 0 popup = yes }
 		}
 		show_as_tooltip = {
-			random_state = {
-				limit = {
-					state_region = s:STATE_ALASKA
-					owner = {
-						OR = {
-							this = scope:alaska_seller
-							is_subject_of = scope:alaska_seller
+			s:STATE_ALASKA ?= {
+				random_scope_state = {
+					limit = {
+						owner = {
+							OR = {
+								this = scope:alaska_seller
+								is_subject_of = scope:alaska_seller
+							}
 						}
 					}
+					state_region = {
+						remove_claim = root
+						add_claim = scope:alaska_buyer
+					}
+					set_state_owner = scope:alaska_buyer
 				}
-				state_region = {
-					remove_claim = root
-					add_claim = scope:alaska_buyer
+			}
+			if = {
+				limit = {
+					c:ALK ?= {
+						is_subject_of = scope:alaska_seller
+						is_country_type = company
+					}
 				}
-				set_state_owner = scope:alaska_buyer
+				scope:alaska_seller ?= {
+					c:ALK.owning_company ?= {
+						if = {
+							limit = {
+								is_company_type = company_type:company_russian_american_company
+							}
+							remove_owned_country = c:ALK
+							owner ?= {
+								remove_company = prev.type
+							}
+						}
+					}
+					annex = c:ALK
+				}
 			}
 			change_relations = {
 				country = scope:alaska_buyer
@@ -132,6 +157,8 @@ alaska.2 = {
 	immediate = {
 		# Scopes set in alaska.4
 	}
+	
+	cooldown = { days = 180 }
 
 	option = {
 		name = alaska.2.a
@@ -150,26 +177,57 @@ alaska.2 = {
 					is_subject_of = scope:alaska_seller
 				}
 			}
-			scope:alaska_buyer = {
+			s:STATE_ALASKA ?= {
+				random_scope_state = {
+					limit = {
+						c:ALK ?= owner
+					}
+					state_region ?= {
+						if = {
+							limit = {
+								scope:alaska_seller ?= {
+									has_claim = prev # state_region
+								}
+							}
+							remove_claim = scope:alaska_seller
+						}
+						add_claim = scope:alaska_buyer
+					}
+					set_state_owner = scope:alaska_buyer
+				}
+			}
+			scope:alaska_seller ?= {
+				c:ALK.owning_company ?= {
+					if = {
+						limit = {
+							is_company_type = company_type:company_russian_american_company
+						}
+						remove_owned_country = c:ALK
+						owner ?= {
+							remove_company = prev.type
+						}
+					}
+				}
 				annex = c:ALK
 			}
 		}
 		else = {
-			random_state = {
-				limit = {
-					state_region = s:STATE_ALASKA
-					owner = {
-						OR = {
-							this = scope:alaska_seller
-							is_subject_of = scope:alaska_seller
+			s:STATE_ALASKA ?= {
+				random_scope_state = {
+					limit = {
+						owner = {
+							OR = {
+								this = scope:alaska_seller
+								is_subject_of = scope:alaska_seller
+							}
 						}
 					}
+					state_region = {
+						remove_claim = root
+						add_claim = scope:alaska_buyer
+					}
+					set_state_owner = scope:alaska_buyer
 				}
-				state_region = {
-					remove_claim = scope:alaska_seller
-					add_claim = scope:alaska_buyer
-				}
-				set_state_owner = scope:alaska_buyer
 			}
 		}
 		change_relations = {
@@ -204,6 +262,8 @@ alaska.3 = {
 	immediate = {
 		# Scopes set in alaska.4
 	}
+	
+	cooldown = { days = 180 }
 
 	option = {
 		name = alaska.3.a
@@ -252,40 +312,43 @@ alaska.4 = {
 		root = {
 			save_scope_as = alaska_buyer
 		}
-		random_state = {
-			limit = {
-				state_region = s:STATE_ALASKA
-				owner = {
-					NOT = {
-						is_country_type = decentralized
-					}
-					#added bit
-					NOT = {
-						this = c:PCM
-					}
-				}
-			}
-			save_scope_as = alaska_scope
-			if = { # For selling Russian-American Company
+		s:STATE_ALASKA = {
+			random_scope_state = {
 				limit = {
 					owner = {
-						is_subject = yes
-						capital = {
-							state_region = s:STATE_ALASKA
+						NOT = {
+							is_country_type = decentralized
 						}
+						NOT = {
+							this = c:PCM
+						}
+
 					}
 				}
-				owner.top_overlord = {
-					save_scope_as = alaska_seller
+				save_scope_as = alaska_scope
+				if = { # For selling Russian-American Company
+					limit = {
+						owner = {
+							is_subject = yes
+							capital = {
+								state_region = s:STATE_ALASKA
+							}
+						}
+					}
+					owner.top_overlord = {
+						save_scope_as = alaska_seller
+					}
 				}
-			}
-			else = { # For other cases
-				owner = {
-					save_scope_as = alaska_seller
+				else = { # For other cases
+					owner = {
+						save_scope_as = alaska_seller
+					}
 				}
 			}
 		}
 	}
+	
+	cooldown = { days = 180 }
 
 	option = {
 		name = alaska.4.a
@@ -293,10 +356,9 @@ alaska.4 = {
 			base = 1
 		}
 		custom_tooltip = alaska.4.tt1 # 3 million over a year
-		scope:alaska_seller = {
+		scope:alaska_seller ?= {
 			trigger_event = {
 				id = alaska.1
-				days = 0
 				popup = yes
 			}
 		}
