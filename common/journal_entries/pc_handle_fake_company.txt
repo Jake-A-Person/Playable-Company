@@ -6,27 +6,37 @@
 	possible = {
 		this = c:PCM
 	}
-	
-	complete = {
-		any_company = {
-			is_company_type = company_type:company_pc_fake
-		}
+	activation_description = {
+		always = yes
 	}
 
-	on_complete = {
-		add_journal_entry = {
-			type = je_pc_update_fake_company
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_company = {
+				is_company_type = company_type:company_pc_fake
+			}
+		}
+		effect = {
+			add_journal_entry = {
+				type = je_pc_update_fake_company
+			}
 		}
 	}
 
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 je_pc_update_fake_company = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	group = je_group_internal_affairs
+	activation_description = {
+		always = yes
+	}
 
 	immediate = {
 		#finds the building that was created in pc_start that is in the country that is being invested in
@@ -62,7 +72,7 @@ je_pc_update_fake_company = {
 		#make sure the executive has no modifers that will effect building profit
 		random_scope_character = {
 			limit = {
-				has_role = executive
+				has_role = character_role_executive
 			}
 			trigger_event = pc_clean_executive.1
 		}
@@ -75,7 +85,7 @@ je_pc_update_fake_company = {
 				#current profit of player company
 				add_modifier = {
 					name = pc_hq_add_money_income_mult
-					multiplier = ROOT.weekly_net_fixed_income
+					multiplier = ROOT.net_total_income
 					#with 1 week will still be active on day 7 so the modifer would be on twice for 1 day
 					days = 6
 				}
@@ -95,5 +105,5 @@ je_pc_update_fake_company = {
 		}
 	}
 	weight = 100
-	should_be_pinned_by_default = yes
+	
 }

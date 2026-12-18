@@ -76,8 +76,6 @@ law_pc_corp_trade = {
 
 		country_leverage_resistance_mult = 1.0
 
-		country_max_declared_interests_mult = -0.5
-
 		country_disallow_trade_bool = yes
 	}
 
