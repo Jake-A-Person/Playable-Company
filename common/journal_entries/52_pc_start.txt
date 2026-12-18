@@ -4,13 +4,15 @@
 	group = je_group_internal_affairs
 
 	possible = {
-		is_player = yes
-		has_technology_researched = urbanization
+		# always = no
 	}
 	is_shown_when_inactive = {
-		not = {
-			exists = c:PCM
-		}
+		# not = {
+		# 	exists = c:PCM
+		# }
+	}
+	activation_description = {
+		always = yes
 	}
 
 	immediate = {
@@ -19,141 +21,146 @@
 
 	timeout = 14
 
-	on_timeout = {
-		play_as = c:PCM
-		c:PCM = {
-			effect_starting_technology_tier_2_tech = yes
-			activate_law = law_type:law_pc_corp_economy
-			activate_law = law_type:law_oligarchy
-			activate_law = law_type:law_parliamentary_republic
-			activate_law = law_type:law_protected_speech
-			activate_law = law_type:law_closed_borders
-			activate_law = law_type:law_no_police
-			activate_law = law_type:law_no_schools
-			activate_law = law_type:law_no_colonial_affairs
-			activate_law = law_type:law_no_home_affairs
-			activate_law = law_type:law_no_workers_rights
-			activate_law = law_type:law_land_based_taxation
-			activate_law = law_type:law_slavery_banned
-			activate_law = law_type:law_pc_corp_trade
-			activate_law = law_type:law_no_health_system
-			activate_law = law_type:law_no_social_security
-			create_treaty = {
-					binding_period = { years = 200 }
-					articles_to_create = { 
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		effect = {
+			play_as = c:PCM
+			c:PCM = {
+				effect_starting_technology_tier_2_tech = yes
+				activate_law = law_type:law_pc_corp_economy
+				activate_law = law_type:law_oligarchy
+				activate_law = law_type:law_parliamentary_republic
+				activate_law = law_type:law_protected_speech
+				activate_law = law_type:law_closed_borders
+				activate_law = law_type:law_no_police
+				activate_law = law_type:law_no_schools
+				activate_law = law_type:law_no_colonial_affairs
+				activate_law = law_type:law_no_home_affairs
+				activate_law = law_type:law_no_workers_rights
+				activate_law = law_type:law_land_based_taxation
+				activate_law = law_type:law_slavery_banned
+				activate_law = law_type:law_pc_corp_trade
+				activate_law = law_type:law_no_health_system
+				activate_law = law_type:law_no_social_security
+				create_treaty = {
+						binding_period = { years = 200 }
+						articles_to_create = { 
+							{
+								article = foreign_investment_rights
+								source_country = ROOT
+								target_country = c:PCM
+							}
+						}
+						first_country = c:PCM
+						second_country = root
+						is_draft = no
+					}
+				#no courty will try war
+				create_treaty = {
+					binding_period = { years = 200}
+					articles_to_create = {
 						{
-							article = foreign_investment_rights
-							source_country = ROOT
-							target_country = c:PCM
+							article = guarantee_independence
+							source_country = c:GBR
+							target_country = this
 						}
 					}
-					first_country = c:PCM
-					second_country = root
+					first_country = c:GBR
+					second_country = this
 					is_draft = no
 				}
-			#no courty will try war
-			create_treaty = {
-				binding_period = { years = 200}
-				articles_to_create = {
-					{
-						article = guarantee_independence
-						source_country = c:GBR
-						target_country = this
+				create_treaty = {
+					binding_period = { years = 200}
+					articles_to_create = {
+						{
+							article = guarantee_independence
+							source_country = c:USA
+							target_country = this
+						}
 					}
+					first_country = c:USA
+					second_country = this
+					is_draft = no
 				}
-				first_country = c:GBR
-				second_country = this
-				is_draft = no
-			}
-			create_treaty = {
-				binding_period = { years = 200}
-				articles_to_create = {
-					{
-						article = guarantee_independence
-						source_country = c:USA
-						target_country = this
+				create_treaty = {
+					binding_period = { years = 200}
+					articles_to_create = {
+						{
+							article = guarantee_independence
+							source_country = c:FRA
+							target_country = this
+						}
 					}
+					first_country = c:FRA
+					second_country = this
+					is_draft = no
 				}
-				first_country = c:USA
-				second_country = this
-				is_draft = no
-			}
-			create_treaty = {
-				binding_period = { years = 200}
-				articles_to_create = {
-					{
-						article = guarantee_independence
-						source_country = c:FRA
-						target_country = this
+				create_treaty = {
+					binding_period = { years = 200}
+					articles_to_create = {
+						{
+							article = guarantee_independence
+							source_country = c:AUS
+							target_country = this
+						}
 					}
+					first_country = c:AUS
+					second_country = this
+					is_draft = no
 				}
-				first_country = c:FRA
-				second_country = this
-				is_draft = no
-			}
-			create_treaty = {
-				binding_period = { years = 200}
-				articles_to_create = {
-					{
-						article = guarantee_independence
-						source_country = c:AUS
-						target_country = this
+				create_treaty = {
+					binding_period = { years = 200}
+					articles_to_create = {
+						{
+							article = guarantee_independence
+							source_country = c:RUS
+							target_country = this
+						}
 					}
+					first_country = c:RUS
+					second_country = this
+					is_draft = no
 				}
-				first_country = c:AUS
-				second_country = this
-				is_draft = no
-			}
-			create_treaty = {
-				binding_period = { years = 200}
-				articles_to_create = {
-					{
-						article = guarantee_independence
-						source_country = c:RUS
-						target_country = this
+				create_treaty = {
+					binding_period = { years = 200}
+					articles_to_create = {
+						{
+							article = guarantee_independence
+							source_country = c:PRU
+							target_country = this
+						}
 					}
+					first_country = c:PRU
+					second_country = this
+					is_draft = no
 				}
-				first_country = c:RUS
-				second_country = this
-				is_draft = no
-			}
-			create_treaty = {
-				binding_period = { years = 200}
-				articles_to_create = {
-					{
-						article = guarantee_independence
-						source_country = c:PRU
-						target_country = this
+					add_journal_entry = {
+						type = je_pc_update_modifers
 					}
+					add_journal_entry = {
+						type = je_pc_init_fake_company
+					}
+				set_variable = {
+					name = pc_num_free_corp_building_type_var
+					value = 1
 				}
-				first_country = c:PRU
-				second_country = this
-				is_draft = no
-			}
-				add_journal_entry = {
-					type = je_pc_update_modifers
-				}
-				add_journal_entry = {
-					type = je_pc_init_fake_company
-				}
-			set_variable = {
-				name = pc_num_free_corp_building_type_var
-				value = 1
-			}
-			every_scope_state = {
-				create_building = {
-					building = building_pc_corp_hq_add_money
-					add_ownership={
-						country={
-							country="c:PCM"
-							levels=5
+				every_scope_state = {
+					create_building = {
+						building = building_pc_corp_hq_add_money
+						add_ownership={
+							country={
+								country="c:PCM"
+								levels=5
+							}
 						}
 					}
 				}
 			}
-		}
-		capital = {
-			create_building = {
+			capital = {
+				create_building = {
 					building = building_pc_corp_hq_add_money
 					add_ownership={
 						country={
@@ -162,8 +169,8 @@
 						}
 					}
 				}
+			}
 		}
 	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }

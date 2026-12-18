@@ -7,6 +7,9 @@
 		this = c:PCM
 	}
 
+	activation_description = {
+		always = yes
+	}
 
 	on_weekly_pulse = {
 		effect = {
@@ -484,5 +487,4 @@
 	}
 
 	weight = 100
-	should_be_pinned_by_default = yes
 }

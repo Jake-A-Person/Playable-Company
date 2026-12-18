@@ -8,6 +8,10 @@
 		this = c:PCM
 	}
 
+	activation_description = {
+		always = yes
+	}
+
 	scripted_button = pc_corp_building_spec_coal_scripted_button
 	scripted_button = pc_corp_building_spec_coffe_scripted_button
 	scripted_button = pc_corp_building_spec_food_scripted_button
@@ -26,7 +30,6 @@
 	scripted_button = pc_corp_building_spec_munition_scripted_button
 
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 je_pc_add_corp_building_1 = {
@@ -39,6 +42,10 @@ je_pc_add_corp_building_1 = {
 		this = c:PCM
 		has_variable = pc_num_free_corp_building_type_var
 	}
+	activation_description = {
+		always = yes
+	}
+
 	possible = {
 		has_technology_researched = joint_stock_companies
 	}
@@ -51,6 +58,13 @@ je_pc_add_corp_building_1 = {
 	}
 
 	timeout = 10
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+	}
 
 	weight = 0
 }
@@ -65,6 +79,9 @@ je_pc_add_corp_building_2 = {
 		this = c:PCM
 		has_variable = pc_num_free_corp_building_type_var
 	}
+	activation_description = {
+		always = yes
+	}
 	possible = {
 		has_technology_researched = mutual_funds
 	}
@@ -77,6 +94,13 @@ je_pc_add_corp_building_2 = {
 	}
 
 	timeout = 10
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+	}
 
 	weight = 0
 }
@@ -91,6 +115,10 @@ je_pc_add_corp_building_3 = {
 		this = c:PCM
 		has_variable = pc_num_free_corp_building_type_var
 	}
+	activation_description = {
+		always = yes
+	}
+
 	possible = {
 		has_technology_researched = corporate_management
 	}
@@ -103,6 +131,13 @@ je_pc_add_corp_building_3 = {
 	}
 
 	timeout = 10
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+	}
 
 	weight = 0
 }
