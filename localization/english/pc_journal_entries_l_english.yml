@@ -17,3 +17,5 @@
  je_pc_update_fake_company_reason: "This updates the fake company and hence allows it to be shown in the company list"
  pc_start_decision: "Play as company"
  pc_start_decision_desc: "Start playing as a company"
+ pc_next_flag_decision: "Next flag"
+ pc_next_flag_decision_desc: "Go to the next country flag option"

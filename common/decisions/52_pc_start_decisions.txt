@@ -19,3 +19,42 @@
 		value = -1000
 	}
 }
+
+pc_next_flag_decision = {
+	is_shown = {
+		exists = c:PCM
+		this = c:PCM
+	}
+
+	possible = {
+		always = yes
+	}
+
+	when_taken = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_variable = pc_flag_num_var
+				}
+				change_variable = {
+					name = pc_flag_num_var
+					add = 1
+				}
+				change_variable = {
+					name = pc_flag_num_var
+					modulo = 4
+				}
+			}
+			else = {
+				set_variable = {
+					name = pc_flag_num_var
+					value = 1
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = -1000
+	}
+}

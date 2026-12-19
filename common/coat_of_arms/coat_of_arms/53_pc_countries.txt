@@ -1,0 +1,135 @@
+﻿PCM_0 = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "white"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		instance = { scale = { 1 0.5 } position = { 0.5 0.4 } }
+
+		color1 = "orange"
+		color2 = "black"
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle_outline.dds"
+		instance = { scale = { 1 0.5 } position = { 0.5 0.4 } }
+
+		color1 = "black"
+		color2 = "black"
+	}
+
+	colored_emblem = {
+		texture = "ce_frame_circle_outline.dds"
+		instance = { scale = { 0.6 0.3 } position = { 0.5 0.4 } }
+
+		color1 = "black"
+		color2 = "black"
+	}
+	colored_emblem = {
+		texture = "ce_uc_old.dds"
+		instance = { scale = { 1 1 } position = { 0.5 0.8 } }
+
+		color1 = "black"
+		color2 = "black"
+	}
+
+	colored_emblem = {
+		texture = "ce_bear_california.dds"
+		instance = { scale = { 0.45 0.45 } position = { 0.5 0.4 } }
+
+		color1 = "black"
+		color2 = "black"
+	}
+	
+}
+
+PCM_1 = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "white"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
+
+		color1 = "green"
+		color2 = "black"
+	}
+
+
+	colored_emblem = {
+		texture = "ce_letter_u.dds"
+		instance = { scale = { 0.6 0.6 } position = { 0.35 0.521 } }
+
+		color1 = "white"
+		color2 = "black"
+	}
+		colored_emblem = {
+		texture = "ce_letter_c.dds"
+		instance = { scale = { 0.6 0.6 } position = { 0.64525 0.521 } }
+
+		color1 = "white"
+		color2 = "black"
+	}
+	colored_emblem = {
+		texture = "ce_letter_m.dds"
+		instance = { scale = { 0.65 0.5 } position = { 0.5 0.45 } }
+
+		color1 = "white"
+		color2 = "black"
+	}
+}
+
+PCM_2 = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "white"
+
+	colored_emblem = {
+		texture = "ce_frame_square.dds"
+		instance = { scale = { 0.7 0.8 } position = { 0.5 0.5 } }
+
+		color1 = "blue"
+		color2 = "black"
+	}
+
+	colored_emblem = {
+		texture = "ce_letter_u.dds"
+		instance = { scale = { 1 1 } position = { 0.45 0.45 } }
+
+		color1 = "white"
+		color2 = "black"
+	}
+		colored_emblem = {
+		texture = "ce_letter_c.dds"
+		instance = { scale = { 1 1 } position = { 0.55 0.55 } }
+
+		color1 = "white"
+		color2 = "black"
+	}
+
+}
+
+PCM_3 = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "white"
+
+	colored_emblem = {
+		texture = "ce_frame_square.dds"
+		instance = { scale = { 1.4 0.3 } position = { 0.5 0.5 } }
+
+		color1 = "orange"
+		color2 = "black"
+	}
+
+
+	colored_emblem = {
+		texture = "ce_uc_old.dds"
+		instance = { scale = { 0.9 0.9 } position = { 0.5 0.5 } }
+
+		color1 = "black"
+		color2 = "black"
+	}
+
+}

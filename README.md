@@ -38,6 +38,9 @@
 
 # Attributions
 <p>The mod icon is a modified in game asset hence created by paradox</p>
+<p>gfx\coat_of_arms\colored_emblems\ce_uc_old.dds uses times new roman font</p>
+<p>gfx\coat_of_arms\colored_emblems\ce_uc_rockwell.dds uses rockwell font</p>
+<p>gfx\coat_of_arms\colored_emblemsz\ce_uc_formal.dds uses Tw Cen MT font</p>
 
 # Other Notes
 
